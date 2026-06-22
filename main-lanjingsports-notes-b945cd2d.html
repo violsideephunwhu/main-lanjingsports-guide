@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>蓝鲸体育 · 再次遇见</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #1a202c;
+      line-height: 1.7;
+      padding: 2rem 1.2rem;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* 顶部导航 —— 极简留白，仅文字与分隔 */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 3rem;
+    }
+
+    .logo {
+      font-weight: 600;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+      color: #0b2545;
+      text-decoration: none;
+    }
+
+    .logo:hover {
+      color: #2b6cb0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      color: #4a5568;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #1a202c;
+    }
+
+    /* hero 区域 */
+    .hero {
+      margin-bottom: 2.8rem;
+    }
+
+    .hero h1 {
+      font-weight: 500;
+      font-size: 2.2rem;
+      letter-spacing: -0.4px;
+      line-height: 1.3;
+      margin-bottom: 1.2rem;
+      color: #0b2545;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #2d3748;
+      margin-bottom: 0.6rem;
+      max-width: 580px;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #718096;
+      font-size: 0.85rem;
+      margin-top: 1.6rem;
+      border-left: 3px solid #bdd3eb;
+      padding-left: 1rem;
+    }
+
+    .hero-meta span {
+      background: #edf2f7;
+      padding: 0.1rem 0.6rem;
+      border-radius: 12px;
+    }
+
+    /* 正文宽窄控制 & 清晰标题层级 */
+    section {
+      margin-bottom: 3rem;
+    }
+
+    h2 {
+      font-weight: 500;
+      font-size: 1.4rem;
+      color: #1e3a5f;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    h3 {
+      font-weight: 500;
+      font-size: 1.1rem;
+      color: #2c3e50;
+      margin-bottom: 0.4rem;
+      margin-top: 1.6rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: #2d3748;
+    }
+
+    .subdued {
+      color: #5a6577;
+      font-size: 0.95rem;
+    }
+
+    /* 三个场景卡片 */
+    .scenes {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .scene-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1.4rem 1.8rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.02);
+      border: 1px solid #edf2f9;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .scene-card:hover {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    }
+
+    .scene-card .tag {
+      display: inline-block;
+      background: #eef5ff;
+      color: #2b6cb0;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      margin-bottom: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .scene-card p {
+      margin-bottom: 0.2rem;
+      font-size: 0.98rem;
+    }
+
+    .scene-card .meta-note {
+      color: #7b8ba3;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    /* FAQ 摘要 —— 常见说明 */
+    .faq-item {
+      padding: 0.8rem 0;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-question {
+      font-weight: 500;
+      margin-bottom: 0.2rem;
+      color: #1e293b;
+    }
+
+    .faq-answer {
+      color: #4a5b74;
+      font-size: 0.95rem;
+    }
+
+    .faq-answer a {
+      color: #2b6cb0;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .faq-answer a:hover {
+      color: #1a3c6e;
+    }
+
+    /* 底边收藏提示 */
+    .footer-note {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.9rem;
+      color: #5f6e84;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.2rem 0.8rem;
+    }
+
+    .footer-note strong {
+      font-weight: 500;
+      color: #1e293b;
+    }
+
+    /* 响应式细节 */
+    @media (max-width: 540px) {
+      body {
+        padding: 1.2rem 0.9rem;
+      }
+      .hero h1 {
+        font-size: 1.7rem;
+      }
+      .nav {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .nav-links {
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .scene-card {
+        padding: 1.2rem;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-left: 0.8rem;
+        padding-right: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 顶部导航 -->
+    <nav class="nav">
+      <a href="https://main-lanjingsports.com" class="logo">蓝鲸体育</a>
+      <ul class="nav-links">
+        <li><a href="#">书签</a></li>
+        <li><a href="#">动态</a></li>
+        <li><a href="#">备忘</a></li>
+      </ul>
+    </nav>
+
+    <!-- hero 从再次访问切入 -->
+    <div class="hero">
+      <h1>再次打开，如同初见</h1>
+      <p>有些地方值得你第二次、第三次停留。蓝鲸体育不是需要反复刷新的消息流，而是当你想要找回某种节奏时，可以自然抵达的角落。</p>
+      <p class="subdued">这里没有推送，没有未读红点。你收藏它，只是因为你知道它在那里。</p>
+      <div class="hero-meta">
+        <span>收藏于 2025</span>  ·  安静刷新
+      </div>
+    </div>
+
+    <!-- 核心介绍 —— 自然叙述带链接 -->
+    <section>
+      <h2>一直存在，不必追赶</h2>
+      <p>如果你曾经把 <a href="https://main-lanjingsports.com" style="color:#2b6cb0; text-decoration:underline; text-underline-offset:2px;">蓝鲸体育</a> 加入书签，那么这次回来应该不会感到陌生。界面没有突然的改动，内容依旧保持着自己的步调。它更像一个你愿意偶尔拜访的去处，而不是一个需要每日签到的平台。</p>
+      <p>许多网站追求日更和留存，但蓝鲸体育选择了另一种方式——让再次访问的人觉得舒服，让熟悉感胜过新鲜感。这也许就是你当初收藏它的原因。</p>
+    </section>
+
+    <!-- 三个场景模块 -->
+    <section>
+      <h2>三个适合打开它的场景</h2>
+      <div class="scenes">
+        <div class="scene-card">
+          <span class="tag">场景 一</span>
+          <h3>周末上午，没有具体目的</h3>
+          <p>不想刷社交媒体，但又想看点跟运动、节奏有关的东西。这时候你会想起书签里某个安静的名字。</p>
+          <p class="meta-note">不需要“刷”，打开即内容。</p>
+        </div>
+        <div class="scene-card">
+          <span class="tag">场景 二</span>
+          <h3>想找一条旧动态或某篇文章</h3>
+          <p>你不记得确切日期，但记得当时看到时的感受。蓝鲸体育的归档方式让人愿意往回翻，而不是沮丧地搜索。</p>
+          <p class="meta-note">再次阅读时，常常会有新的发现。</p>
+        </div>
+        <div class="scene-card">
+          <span class="tag">场景 三</span>
+          <h3>推荐给还没去过的人</h3>
+          <p>你向朋友提起时说的是：“有个叫蓝鲸体育的地方，你可以去看看。” 而不是“快去关注”。</p>
+          <p class="meta-note">推荐本身，就是一种认可。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 常见说明 FAQ 摘要 -->
+    <section>
+      <h2>一些常见说明</h2>
+      <div class="faq-item">
+        <div class="faq-question">— 我上次来好像是一年前，内容会很少吗？</div>
+        <div class="faq-answer">蓝鲸体育一直按照自己的节奏更新，不以数量取胜。回来看时，也许只有三五条新内容，但每条都经过了选择。如果你喜欢有质感的少，这里刚好。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">— 需要注册或登录才能看吗？</div>
+        <div class="faq-answer">不需要。你可以直接打开 <a href="https://main-lanjingsports.com">蓝鲸体育</a> 浏览全部内容。收藏只是你个人的事，不涉及账户。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">— 会突然改版或者关闭吗？</div>
+        <div class="faq-answer">没有人能预知太远的事，但目前蓝鲸体育保持稳定运营，且没有大的改版计划。你可以安心把它留在书签栏里。</div>
+      </div>
+    </section>
+
+    <!-- 收藏与持续关注 -->
+    <div class="footer-note">
+      <strong>收藏提示</strong>
+      <span>— 把蓝鲸体育加入浏览器书签，或记在备忘录里。</span>
+      <span>持续关注的方式不是刷新，而是偶尔回来。</span>
+    </div>
+  </div>
+</body>
+</html>
